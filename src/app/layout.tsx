@@ -3,8 +3,8 @@ import "./globals.css";
 import Providers from "./providers";
 
 export const metadata: Metadata = {
-  title: { default: "SecretWish for Vendors", template: "%s · SecretWish for Vendors" },
-  description: "SecretWish vendor portal (prototype).",
+  title: { default: "VeilWish for Vendors", template: "%s · VeilWish for Vendors" },
+  description: "VeilWish vendor portal.",
   robots: { index: false, follow: false },
 };
 

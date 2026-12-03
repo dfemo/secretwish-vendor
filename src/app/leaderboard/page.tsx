@@ -8,7 +8,7 @@ export default function LeaderboardPage() {
     <MyLeaderboard
       path="/vendor/leaderboard"
       title="Leaderboard"
-      description="Orders you've fulfilled (delivered, or handed to the SecretWish hub) compared with other SecretWish vendors. Other stores aren't named."
+      description="Orders you've fulfilled (delivered, or handed to the VeilWish hub) compared with other VeilWish vendors. Other stores aren't named."
       score={(n) => `${n.toLocaleString()} fulfilled`}
       secondary={(n) => `${n}% on time`}
       next={(n) => `Fulfil ${n} more order${n === 1 ? "" : "s"} to move up a place.`}

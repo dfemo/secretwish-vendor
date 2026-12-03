@@ -1,8 +1,8 @@
-# SecretWish — Vendor portal
+# VeilWish — Vendor portal
 
 The seller portal for approved vendors: accept and fulfil orders discreetly, manage listings and stock, quote on surprise requests and follow payouts.
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Recharts · lucide-react. All data comes from the SecretWish .NET API (`../Backend`).
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Recharts · lucide-react. All data comes from the VeilWish .NET API (`../Backend`).
 
 ## Run
 

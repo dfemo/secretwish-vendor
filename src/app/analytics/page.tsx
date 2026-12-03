@@ -24,7 +24,7 @@ export default function AnalyticsPage() {
     <>
       <PageHeader
         title="Sales analytics"
-        description="Sales exclude cancelled and refunded orders. Net is after SecretWish commission."
+        description="Sales exclude cancelled and refunded orders. Net is after VeilWish commission."
         actions={
           <>
             {data?.sampleData && <SampleDataBadge />}

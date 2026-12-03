@@ -18,9 +18,8 @@ export default function SettingsPage() {
             <Stat label="Store" value={persona.vendorName ?? "—"} />
             <Stat label="Role" value="Store owner" />
           </dl>
-          <p className="px-5 pb-5 text-xs text-ink-500">Team members, two-factor authentication and bank-detail changes would live here in production (bank changes require re-verification by SecretWish).</p>
         </Card>
-        <NotificationPreferences showWishlist={false} />
+        <NotificationPreferences orderHint="New orders to accept, surprise requests to quote on, cancellations and refund requests." />
       </div>
     </>
   );

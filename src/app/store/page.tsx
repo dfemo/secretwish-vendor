@@ -25,7 +25,7 @@ export default function StorePage() {
 
   return (
     <>
-      <PageHeader title="Store profile" description="How your store appears to SecretWish customers." />
+      <PageHeader title="Store profile" description="How your store appears to VeilWish customers." />
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card>
           <CardHeader title="Public profile" />
@@ -74,7 +74,7 @@ export default function StorePage() {
             </Card>
           )}
           <Card>
-            <CardHeader title="Performance" description="Visible to SecretWish operations" />
+            <CardHeader title="Performance" description="Visible to VeilWish operations" />
             <dl className="grid grid-cols-2 gap-3 p-5 text-center">
               <div className="rounded-xl bg-ink-50 p-3"><dt className="text-xs text-ink-500">Acceptance</dt><dd className="text-xl font-bold tabular">{pct(v.acceptanceRate * 100, 0)}</dd></div>
               <div className="rounded-xl bg-ink-50 p-3"><dt className="text-xs text-ink-500">On-time</dt><dd className="text-xl font-bold tabular">{pct(v.onTimeRate * 100, 0)}</dd></div>

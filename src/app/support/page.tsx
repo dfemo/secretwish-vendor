@@ -10,7 +10,7 @@ export default function SupportPage() {
   const { data } = useApi<Paged<VendorOrder>>("/vendor/orders?pageSize=50");
   return (
     <>
-      <PageHeader title="Support" description="Talk to SecretWish operations about orders, listings, payouts or your account." />
+      <PageHeader title="Support" description="Talk to VeilWish operations about orders, listings, payouts or your account." />
       <SupportCenter orders={data?.items.map((o) => ({ id: o.id, reference: o.reference, label: o.lines[0]?.productName ?? "" }))} />
     </>
   );

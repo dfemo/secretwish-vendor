@@ -11,7 +11,9 @@ import { DataTable, type Column } from "@/shared/ui/data";
 
 type Data = {
   rules: { payoutHoldDays: number; commissionRate: number; requireDeliveryEvidenceForPayout: boolean };
-  summary: { eligibleNet: number; eligibleGross: number; eligibleFees: number; pendingNet: number; processing: number; paidToDate: number };
+  /** Payouts wait until VeilWish has checked the store's new payout account. */
+  accountHeld: boolean;
+  summary: { eligibleNet: number; eligibleGross: number; eligibleFees: number; owed: number; pendingNet: number; processing: number; paidToDate: number };
   orders: { id: string; reference: string; status: string; deliveredAt?: string; gross: number; fee: number; net: number; eligible: boolean; reason: string }[];
   history: { id: string; reference: string; gross: number; fees: number; adjustments: number; deductions: number; net: number; status: string; providerStatus: string; providerReference?: string; reconciliation: string; createdAt: string; paidAt?: string; orders: number }[];
 };
@@ -45,12 +47,22 @@ export default function PayoutsPage() {
 
   return (
     <>
-      <PageHeader title="Payouts" description="Payouts are calculated by SecretWish's eligibility rules and sent by the payment provider." />
+      <PageHeader title="Payouts" description="Payouts are calculated by VeilWish's eligibility rules and sent by the payment provider." />
       <Notice className="mb-6" tone="plum" icon={Lock} title="Read-only">
-        Payout records can&apos;t be edited by vendors. An order becomes eligible once it&apos;s delivered with evidence, the {data.rules.payoutHoldDays}-day hold has passed and there&apos;s no open refund, dispute or chargeback. Commission: {Math.round(data.rules.commissionRate * 100)}% of the product subtotal.
+        Payout records can&apos;t be edited by vendors. An order becomes eligible once it&apos;s delivered with evidence, the {data.rules.payoutHoldDays}-day hold has passed and there&apos;s no open refund, dispute or chargeback. Commission: {Math.round(data.rules.commissionRate * 100)}% of the product subtotal. You get the delivery fee too, unless VeilWish delivers the gift from its hub.
       </Notice>
+      {data.accountHeld && (
+        <Notice className="mb-6" tone="warning" title="Payouts are waiting">
+          Your payout account changed and we&apos;re checking it. <Link href="/store" className="font-semibold underline">See your payout account</Link>
+        </Notice>
+      )}
+      {data.summary.owed > 0 && (
+        <Notice className="mb-6" tone="warning" title={`${fmt(data.summary.owed)} to come out of your next payout`}>
+          Orders you&apos;d already been paid for were refunded. Your share of them is taken from your next payout, and the one after if that isn&apos;t enough.
+        </Notice>
+      )}
       <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <KpiCard tint="sage" icon={HandCoins} label="Eligible for next payout" value={fmt(data.summary.eligibleNet)} hint={`${fmt(data.summary.eligibleGross)} gross − ${fmt(data.summary.eligibleFees)} fees`} />
+        <KpiCard tint="sage" icon={HandCoins} label="Eligible for next payout" value={fmt(Math.max(0, data.summary.eligibleNet - data.summary.owed))} hint={`${fmt(data.summary.eligibleGross)} gross − ${fmt(data.summary.eligibleFees)} fees${data.summary.owed > 0 ? ` − ${fmt(Math.min(data.summary.owed, data.summary.eligibleNet))} refunds` : ""}`} />
         <KpiCard tint="gold" label="Pending eligibility" value={fmt(data.summary.pendingNet)} />
         <KpiCard tint="lavender" label="Processing with provider" value={fmt(data.summary.processing)} />
         <KpiCard tint="plum" label="Paid to date" value={fmt(data.summary.paidToDate)} />

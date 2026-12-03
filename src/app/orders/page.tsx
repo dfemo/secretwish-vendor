@@ -5,7 +5,8 @@ import { Suspense, useState } from "react";
 import { Package } from "lucide-react";
 import { usePagedApi } from "@/shared/lib/api";
 import { useSession } from "@/shared/lib/session";
-import { date, dateTime, timeAgo } from "@/shared/lib/format";
+import { date, dateTime } from "@/shared/lib/format";
+import { acceptByLabel } from "@/lib/accept-by";
 import { ORDER_STATUSES, statusMeta } from "@/shared/lib/status";
 import { Card, EmptyState, ErrorState, PageHeader, ProductArt, SearchInput, Select, Spinner, StatusBadge } from "@/shared/ui/primitives";
 import { DataTable, PagedFooter, type Column } from "@/shared/ui/data";
@@ -58,7 +59,7 @@ function VendorOrdersInner() {
       key: "by",
       header: "Due / delivered",
       render: (o) =>
-        o.acceptBy ? <span className="text-xs font-semibold text-warning-700">Accept {timeAgo(o.acceptBy)}</span>
+        o.acceptBy ? <span className="text-xs font-semibold text-warning-700">{acceptByLabel(o.acceptBy)}</span>
         : o.delivery.deliveredAt ? <span className="text-xs text-success-700">Delivered {date(o.delivery.deliveredAt)}</span>
         : <span className="text-xs">{o.delivery.deliveryDate ? `By ${date(o.delivery.deliveryDate)}` : "—"}</span>,
     },

@@ -27,7 +27,7 @@ export default function ProductsPage() {
 
   return (
     <>
-      <PageHeader title="Products" description="New listings and material edits are reviewed by SecretWish before customers can see them." actions={<ButtonLink href="/products/new" icon={Plus}>New product</ButtonLink>} />
+      <PageHeader title="Products" description="New listings and material edits are reviewed by VeilWish before customers can see them." actions={<ButtonLink href="/products/new" icon={Plus}>New product</ButtonLink>} />
       <Tabs className="mb-5" value={tab} onChange={setTab} tabs={tabs.map((t) => ({ value: t, label: labels[t], count: data ? count(t) : undefined }))} />
       <SearchInput value={search} onChange={setSearch} label="Search products" placeholder="Search your products" className="mb-5 sm:w-80" />
       {loading && <Spinner />}
@@ -48,7 +48,7 @@ export default function ProductsPage() {
                 </div>
                 <p className="mt-2 text-sm"><b className="tabular">{fmt(p.priceUsd)}</b> <span className="text-xs text-ink-500">· {p.stock} in stock · {p.deliveryOptions.join(", ")}</span></p>
                 {p.status === "PendingReview" && p.autoApproveAt && (
-                  <p className="mt-2 text-xs font-semibold text-gold-700">Goes live {dateTime(p.autoApproveAt)} unless SecretWish reviews it sooner</p>
+                  <p className="mt-2 text-xs font-semibold text-gold-700">Goes live {dateTime(p.autoApproveAt)} unless VeilWish reviews it sooner</p>
                 )}
                 {p.reviewNote && <p className="mt-2 rounded-lg bg-warning-50 px-2 py-1 text-xs text-warning-700">{p.reviewNote}</p>}
                 <div className="mt-auto flex flex-wrap gap-2 pt-4">

@@ -7,6 +7,7 @@ import { useApi } from "@/shared/lib/api";
 import { PlanSummaryCard } from "@/shared/ui/pricing";
 import { useSession } from "@/shared/lib/session";
 import { pct, shortDate, timeAgo } from "@/shared/lib/format";
+import { acceptByLabel } from "@/lib/accept-by";
 import { Badge, Card, CardHeader, ErrorState, KpiCard, PageHeader, PageSkeleton, ProductArt, SampleDataBadge, Select, StatusBadge, useGreeting } from "@/shared/ui/primitives";
 import { ChartCard, TrendChart } from "@/shared/ui/charts";
 
@@ -51,7 +52,7 @@ export default function VendorOverview() {
       {data.vendor.status !== "Approved" && <div className="mb-6 rounded-2xl bg-danger-50 px-5 py-4 text-sm font-semibold text-danger-700">Your store is {data.vendor.status.toLowerCase()}. Listings are hidden from customers.</div>}
       <PlanSummaryCard audience="vendor" manageHref="/store#plans" className="mb-6" />
       <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
-        <KpiCard tint="gold" icon={CircleDollarSign} label="Total sales" value={fmt(k.sales)} hint="Subtotal + delivery, excl. refunds" />
+        <KpiCard tint="gold" icon={CircleDollarSign} label="Total sales" value={fmt(k.sales)} hint="Your items and delivery, excl. refunds" />
         <KpiCard tint="plum" icon={ShoppingBag} label="Orders received" value={k.orders} />
         <KpiCard tint="rose" icon={AlertTriangle} label="Orders requiring action" value={k.requiringAction} hint={`${k.awaitingAcceptance} awaiting acceptance`} href="/fulfilment" />
         <KpiCard tint="sage" icon={HandCoins} label="Eligible for payout" value={fmt(k.pendingPayout)} hint={`${fmt(k.processingPayout)} with provider`} href="/payouts" />
@@ -81,7 +82,7 @@ export default function VendorOverview() {
                   <ProductArt emoji={o.emoji} size="sm" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{o.reference} · {o.product}</p>
-                    <p className="text-xs text-ink-500">{o.acceptBy ? <span className="font-semibold text-warning-700">Accept {timeAgo(o.acceptBy)}</span> : `Placed ${timeAgo(o.createdAt)}`}</p>
+                    <p className="text-xs text-ink-500">{o.acceptBy ? <span className="font-semibold text-warning-700">{acceptByLabel(o.acceptBy)}</span> : `Placed ${timeAgo(o.createdAt)}`}</p>
                   </div>
                   <StatusBadge status={o.status} />
                 </Link>

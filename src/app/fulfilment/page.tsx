@@ -3,30 +3,34 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useApi, type Paged } from "@/shared/lib/api";
-import { date, timeAgo } from "@/shared/lib/format";
+import { date } from "@/shared/lib/format";
 import { statusMeta } from "@/shared/lib/status";
 import { Button, Card, cx, ErrorState, PageHeader, ProductArt, Skeleton } from "@/shared/ui/primitives";
 import { OrderActionDialog } from "@/shared/ui/order-actions";
+import { GiftCardDialog } from "@/shared/ui/gift-card";
+import { acceptByLabel } from "@/lib/accept-by";
 import type { VendorOrder } from "@/lib/types";
 
 const columns = [
   { status: "AwaitingVendorAcceptance", title: "To accept", hint: "Respond within 12 hours" },
-  { status: "Processing", title: "Preparing", hint: "Pack discreetly, then dispatch" },
+  { status: "Processing", title: "Preparing", hint: "Print the card, pack discreetly, dispatch" },
   { status: "Dispatched", title: "With courier", hint: "Confirmed by the recipient's code, the sender or ops" },
   { status: "DeliveryException", title: "Exceptions", hint: "Re-dispatch or contact operations" },
 ];
 
 export default function FulfilmentPage() {
   const [action, setAction] = useState<{ order: VendorOrder; key: string; label: string } | null>(null);
+  const [cardFor, setCardFor] = useState<string | null>(null);
   return (
     <>
       <PageHeader title="Fulfilment" description="Move each gift from accepted to dispatched. Every update reaches operations and the sender instantly." />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {columns.map((c) => (
-          <BoardColumn key={c.status} column={c} onAction={setAction} />
+          <BoardColumn key={c.status} column={c} onAction={setAction} onCard={setCardFor} />
         ))}
       </div>
       <OrderActionDialog action={action ? { key: action.key, label: action.label } : null} basePath="/vendor" orderId={action?.order.id ?? ""} onClose={() => setAction(null)} />
+      <GiftCardDialog basePath="/vendor" orderId={cardFor} onClose={() => setCardFor(null)} />
     </>
   );
 }
@@ -34,7 +38,7 @@ export default function FulfilmentPage() {
 const perColumn = 25;
 
 /** One status column. Loads only its own orders (the oldest-waiting first page) and links to the full list when there are more. */
-function BoardColumn({ column: c, onAction }: { column: (typeof columns)[number]; onAction: (a: { order: VendorOrder; key: string; label: string }) => void }) {
+function BoardColumn({ column: c, onAction, onCard }: { column: (typeof columns)[number]; onAction: (a: { order: VendorOrder; key: string; label: string }) => void; onCard: (orderId: string) => void }) {
   const { data, error, loading, reload } = useApi<Paged<VendorOrder>>(`/vendor/orders?status=${c.status}&pageSize=${perColumn}`);
   const orders = data?.items ?? [];
   const Icon = statusMeta(c.status).icon;
@@ -62,10 +66,11 @@ function BoardColumn({ column: c, onAction }: { column: (typeof columns)[number]
                 </span>
               </Link>
               <p className={cx("mt-2 text-[11px]", o.acceptBy ? "font-semibold text-warning-700" : "text-ink-500")}>
-                {o.acceptBy ? `Accept ${timeAgo(o.acceptBy)}` : o.delivery.trackingReference ? `${o.delivery.courier} · ${o.delivery.trackingReference}` : `Deliver by ${date(o.delivery.deliveryDate)}`}
+                {o.acceptBy ? acceptByLabel(o.acceptBy) : o.delivery.trackingReference ? `${o.delivery.courier} · ${o.delivery.trackingReference}` : `Deliver by ${date(o.delivery.deliveryDate)}`}
               </p>
-              {o.actions.length > 0 && (
+              {(o.actions.length > 0 || o.giftCard.canPrint) && (
                 <div className="mt-2 flex flex-wrap gap-1.5">
+                  {o.giftCard.canPrint && <Button size="sm" variant="subtle" onClick={() => onCard(o.id)}>Gift card</Button>}
                   {o.actions.map((a) => (
                     <Button key={a.key} size="sm" variant={a.key === "reject" || a.key === "report-issue" ? "ghost" : "subtle"} onClick={() => onAction({ order: o, ...a })}>
                       {a.key === "report-issue" ? "Problem" : a.label}

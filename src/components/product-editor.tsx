@@ -89,7 +89,7 @@ export function ProductEditor({ product }: { product?: VendorProduct }) {
       toast({
         tone: "success",
         title: live && forReview ? "Your listing is live" : forReview ? "Submitted for review" : "Saved",
-        body: r.status === "PendingReview" ? (r.autoApproveAt ? "It goes live in 24 hours unless SecretWish reviews it sooner." : "SecretWish will review the listing before it goes live.") : live ? (r.status === "OutOfStock" ? "Approved. Add stock so senders can buy it." : "Senders can find it now.") : `Status: ${r.status}`,
+        body: r.status === "PendingReview" ? (r.autoApproveAt ? "It goes live in 24 hours unless VeilWish reviews it sooner." : "VeilWish will review the listing before it goes live.") : live ? (r.status === "OutOfStock" ? "Approved. Add stock so senders can buy it." : "Senders can find it now.") : `Status: ${r.status}`,
       });
       router.push("/products");
     }

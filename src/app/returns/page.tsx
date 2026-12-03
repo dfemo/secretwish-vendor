@@ -15,9 +15,9 @@ export default function ReturnsPage() {
   const rows = items ?? [];
   return (
     <>
-      <PageHeader title="Returns & Issues" description="Refund requests, disputes and delivery exceptions on your orders. SecretWish operations make refund decisions and keep you informed." />
+      <PageHeader title="Returns & Issues" description="Refund requests, disputes and delivery exceptions on your orders. VeilWish operations make refund decisions and keep you informed." />
       <Notice className="mb-6" tone="info">
-        Refunds and chargebacks are decided by SecretWish Finance with evidence from you, the courier and the customer. Orders with an open case are not paid out until resolved.
+        Refunds and chargebacks are decided by VeilWish Finance with evidence from you, the courier and the customer. Orders with an open case are not paid out until resolved.
       </Notice>
       <SearchInput value={search} onChange={setSearch} label="Search returns" placeholder="Reference or product" className="mb-4 sm:w-80" />
       {loading && <Spinner />}

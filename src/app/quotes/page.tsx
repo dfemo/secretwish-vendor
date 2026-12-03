@@ -57,7 +57,7 @@ export default function QuotesPage() {
 
   return (
     <>
-      <PageHeader title="Surprise requests" description="Every request on SecretWish is open to every store. Filter by what you sell, then quote within the sender's budget. Quotes outside the range are flagged to the sender and rarely chosen." />
+      <PageHeader title="Surprise requests" description="Every request on VeilWish is open to every store. Filter by what you sell, then quote within the sender's budget. Quotes outside the range are flagged to the sender and rarely chosen." />
       {loading && <Spinner />}
       {error && <ErrorState error={error} onRetry={reload} />}
       {limit > 0 && (
@@ -188,7 +188,7 @@ export default function QuotesPage() {
           <Field label="What will you send?" required error={errors.description} hint="Type or paste the details, upload your invoice, or both.">
             {(id, d) => <Textarea id={id} aria-describedby={d} aria-invalid={!!errors.description} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder={invoice ? "Optional: add a short note for the sender" : undefined} />}
           </Field>
-          <Field label="Invoice (optional)" error={errors.invoice || submit.error?.errors?.invoice?.[0]} hint="PDF or photo (JPG, PNG, WebP), up to 5 MB. The sender previews it on SecretWish and can compare it with other quotes.">
+          <Field label="Invoice (optional)" error={errors.invoice || submit.error?.errors?.invoice?.[0]} hint="PDF or photo (JPG, PNG, WebP), up to 5 MB. The sender previews it on VeilWish and can compare it with other quotes.">
             {(id, d) =>
               invoice ? (
                 <div className="flex items-center gap-2 rounded-xl border border-ink-200 bg-ink-50 px-3 py-2 text-[13px]">
@@ -217,7 +217,7 @@ export default function QuotesPage() {
               )
             }
           </Field>
-          <Field label={open && open.items.length > 1 ? `Total price for all items, incl. delivery (${open.currency})` : `Price incl. delivery (${open?.currency ?? "USD"})`} required error={errors.price}>
+          <Field label={open && open.items.length > 1 ? `Total price for all items, incl. delivery (${open.currency})` : `Price incl. delivery (${open?.currency ?? "USD"})`} required error={errors.price} hint="Nothing is added for delivery, so cover it in your price. Commission is taken from the whole price.">
             {(id, d) => <Input id={id} aria-describedby={d} aria-invalid={!!errors.price} type="number" min={1} step="0.01" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="w-40" />}
           </Field>
           {outside && <Notice tone="warning" title="Outside the sender's budget">Quotes outside {moneyIn(open!.budgetMinLocal, open!.currency)} – {moneyIn(open!.budgetMaxLocal, open!.currency)} are allowed but clearly flagged to the sender.</Notice>}
