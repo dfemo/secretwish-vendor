@@ -5,7 +5,7 @@ import { Crown, Paperclip, Sparkles, X } from "lucide-react";
 import { api, ApiError, useMutation, usePagedApi } from "@/shared/lib/api";
 import { PagedFooter } from "@/shared/ui/data";
 import { useSession } from "@/shared/lib/session";
-import { date, moneyIn, timeAgo } from "@/shared/lib/format";
+import { date, moneyIn, timeAgo, type TypedAmount } from "@/shared/lib/format";
 import { Badge, Button, ButtonLink, Card, EmptyState, ErrorState, Field, Input, Notice, PageHeader, SearchInput, Select, Spinner, StatusBadge, Textarea } from "@/shared/ui/primitives";
 import { Modal, useToast } from "@/shared/ui/overlay";
 import { InvoiceButton, type Invoice } from "@/shared/ui/invoice";
@@ -16,7 +16,7 @@ type Request = {
   items: { id: string; name: string; category: string; emoji: string; quantity: number; notes: string }[];
   myQuote: { id: string; description: string; priceUsd: number; overBudget: boolean; status: string; invoice: Invoice | null } | null;
   /** Set when the sender is sourcing a wish from someone's wishlist: exactly what they asked for. */
-  wish: { title: string; url: string | null; imageUrl: string | null; estimatedPriceUsd: number | null } | null;
+  wish: { title: string; url: string | null; imageUrl: string | null; estimatedPriceUsd: number | null; typed?: TypedAmount } | null;
 };
 
 type Upload = { fileName: string; dataBase64: string; size: number };
@@ -34,7 +34,7 @@ export default function QuotesPage() {
   const [category, setCategory] = useState("");
   const [mine, setMine] = useState(false);
   const { data: paged, items: data, error, loading, reload, setPage, search, setSearch } = usePagedApi<Request>("/vendor/quotes", { category, mine: mine || null }, 20);
-  const { fmt, meta } = useSession();
+  const { fmt, fmtWish, meta } = useSession();
   const toast = useToast();
   const [open, setOpen] = useState<Request | null>(null);
   const [form, setForm] = useState({ description: "", price: "" });
@@ -99,7 +99,7 @@ export default function QuotesPage() {
                   <div className="min-w-0 text-[13px]">
                     <p className="font-semibold text-plum-900">From their wishlist: {r.wish.title}</p>
                     {r.wish.url && <a href={r.wish.url} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold text-plum-700 underline">See the item they want</a>}
-                    {r.wish.estimatedPriceUsd != null && <span className="text-ink-500"> · around {fmt(r.wish.estimatedPriceUsd)}</span>}
+                    {r.wish.estimatedPriceUsd != null && <span className="text-ink-500"> · around {fmtWish(r.wish.estimatedPriceUsd, r.wish.typed)}</span>}
                   </div>
                 </div>
               )}
