@@ -399,17 +399,17 @@ export function ProductArt({ emoji, tint = "lavender", size = "md", className, l
   );
 }
 
-export function Logo({ suffix, compact }: { suffix?: string; compact?: boolean }) {
+export function Logo({ suffix, compact, onDark }: { suffix?: string; compact?: boolean; /** Light lettering, for dark backgrounds. */ onDark?: boolean }) {
   return (
     <span className="inline-flex items-center gap-1.5">
       {/* Brand images live in each app's public/brand folder. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/veilwish-mark.png" alt={compact ? "VeilWish" : ""} width={170} height={192} className="h-10 w-auto shrink-0" />
+      <img src="/brand/veilwish-mark.svg" alt={compact ? "VeilWish" : ""} width={652} height={636} className="h-10 w-auto shrink-0" />
       {!compact && (
-        <span className="inline-flex items-center leading-none">
+        <span className="inline-flex flex-col items-start gap-[3px] leading-none">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/veilwish-wordmark.png" alt="VeilWish" width={415} height={160} className="h-10 w-auto" />
-          {suffix && <span className="ml-1.5 text-[10px] font-semibold tracking-[0.14em] text-gold-500 uppercase">{suffix}</span>}
+          <img src={onDark ? "/brand/veilwish-wordmark-light.svg" : "/brand/veilwish-wordmark.svg"} alt="VeilWish" width={444} height={90} className="h-[22px] w-auto" />
+          {suffix && <span className="pl-px text-[9px] leading-none font-semibold tracking-[0.16em] whitespace-nowrap text-gold-500 uppercase">{suffix}</span>}
         </span>
       )}
     </span>

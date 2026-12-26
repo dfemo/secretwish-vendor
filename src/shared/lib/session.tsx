@@ -540,7 +540,7 @@ function SignInChooser({ app, intro, demoEnabled, onPick, websiteUrl }: { app: A
 
           {/* Sign in */}
           <section aria-labelledby="welcome" className="relative z-10 flex flex-col px-6 py-10 sm:px-12 md:py-14">
-            <Logo suffix={app === "admin" ? "Operations" : app === "vendor" ? "Vendor" : undefined} />
+            <Logo onDark suffix={app === "admin" ? "Operations" : app === "vendor" ? "Vendor" : undefined} />
             <div className="my-auto max-w-sm pt-10 md:pt-14">
               <h2 id="welcome" className="font-display text-3xl font-semibold sm:text-4xl">Welcome to {BRAND}</h2>
               <p className="mt-2 text-[15px] text-plum-200">Sign in with your {BRAND} account{app === "admin" ? "." : ", or create one in a minute."}</p>
